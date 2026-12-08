@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landmark Consultancy | Luxury Real Estate & Investment Consultants, Surat</title>
+  <meta name="description" content="Landmark Consultancy – luxury flats, bungalows, land deals and club memberships consultancy in Surat, Gujarat.">
+  <link rel="icon" href="logo.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --gold:#b8913a; --gold-light:#d9b65c; --dark:#111; --text:#333; --muted:#777; --light:#f8f6f1; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Poppins',sans-serif; color:var(--text); background:#fff; line-height:1.7; }
+    a { text-decoration:none; color:inherit; }
+    .container { width:90%; max-width:1150px; margin:auto; }
+    h1,h2,h3 { font-family:'Cormorant Garamond',serif; color:var(--dark); line-height:1.2; }
+    .eyebrow { color:var(--gold); font-size:13px; letter-spacing:3px; text-transform:uppercase; font-weight:600; }
+    .btn { display:inline-block; padding:13px 30px; border-radius:40px; font-weight:500; font-size:15px; transition:.3s; }
+    .btn-gold { background:var(--gold); color:#fff; }
+    .btn-gold:hover { background:var(--dark); }
+    .btn-outline { border:1.5px solid var(--gold); color:var(--gold); }
+    .btn-outline:hover { background:var(--gold); color:#fff; }
+
+    /* Header */
+    header { position:sticky; top:0; background:#fff; box-shadow:0 2px 15px rgba(0,0,0,.06); z-index:100; }
+    nav { display:flex; align-items:center; justify-content:space-between; height:80px; }
+    .logo img { height:60px; border-radius:8px; }
+    .menu { display:flex; gap:32px; list-style:none; }
+    .menu a { font-size:15px; font-weight:500; transition:.3s; }
+    .menu a:hover { color:var(--gold); }
+    .burger { display:none; font-size:28px; cursor:pointer; background:none; border:none; }
+
+    /* Hero */
+    .hero { padding:110px 0 100px; text-align:center; background:linear-gradient(180deg,#fff 0%,var(--light) 100%); }
+    .hero h1 { font-size:58px; margin:18px 0; }
+    .hero h1 span { color:var(--gold); }
+    .hero p { max-width:640px; margin:0 auto 35px; color:var(--muted); font-size:17px; }
+    .hero .btns { display:flex; gap:15px; justify-content:center; flex-wrap:wrap; }
+
+    /* Sections */
+    section { padding:90px 0; }
+    .title { text-align:center; margin-bottom:55px; }
+    .title h2 { font-size:42px; margin-top:10px; }
+    .title .line { width:60px; height:2px; background:var(--gold); margin:18px auto 0; }
+
+    /* Services */
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; }
+    .card { border:1px solid #eee; border-radius:14px; padding:35px 28px; transition:.3s; background:#fff; }
+    .card:hover { border-color:var(--gold); transform:translateY(-6px); box-shadow:0 12px 30px rgba(184,145,58,.12); }
+    .card .icon { font-size:34px; margin-bottom:15px; }
+    .card h3 { font-size:24px; margin-bottom:10px; }
+    .card p { color:var(--muted); font-size:14.5px; }
+
+    /* Why us */
+    .why { background:var(--light); }
+    .why-item { text-align:center; padding:20px; }
+    .why-item .num { font-family:'Cormorant Garamond',serif; font-size:46px; color:var(--gold); font-weight:700; }
+    .why-item h3 { font-size:22px; margin:5px 0 8px; }
+    .why-item p { color:var(--muted); font-size:14.5px; }
+
+    /* About */
+    .about { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+    .about img { width:100%; border-radius:16px; }
+    .about h2 { font-size:40px; margin:10px 0 20px; }
+    .about p { color:var(--muted); margin-bottom:15px; }
+
+    /* Contact */
+    .contact { background:var(--light); }
+    .contact-wrap { display:grid; grid-template-columns:1fr 1.2fr; gap:40px; }
+    .info-box { background:#fff; border-radius:16px; padding:40px; }
+    .info-box h3 { font-size:30px; margin-bottom:25px; }
+    .info { display:flex; gap:15px; margin-bottom:22px; align-items:flex-start; }
+    .info .ic { width:46px; height:46px; border-radius:50%; background:var(--gold); color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+    .info small { color:var(--muted); display:block; font-size:13px; }
+    .info b { font-size:17px; font-weight:600; }
+    form { background:#fff; border-radius:16px; padding:40px; }
+    form h3 { font-size:30px; margin-bottom:20px; }
+    input, select, textarea { width:100%; padding:14px 16px; margin-bottom:15px; border:1px solid #ddd; border-radius:10px; font-family:inherit; font-size:15px; }
+    input:focus, select:focus, textarea:focus { outline:none; border-color:var(--gold); }
+    form button { border:none; cursor:pointer; width:100%; }
+
+    /* Footer */
+    footer { background:var(--dark); color:#bbb; text-align:center; padding:35px 0; font-size:14px; }
+    footer img { height:70px; border-radius:8px; margin-bottom:12px; }
+
+    /* WhatsApp button */
+    .wa { position:fixed; bottom:25px; right:25px; background:#25d366; color:#fff; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:30px; box-shadow:0 5px 20px rgba(0,0,0,.2); z-index:200; }
+
+    /* Mobile */
+    @media (max-width:850px) {
+      .menu { display:none; position:absolute; top:80px; left:0; right:0; background:#fff; flex-direction:column; text-align:center; padding:20px 0; gap:18px; box-shadow:0 10px 20px rgba(0,0,0,.08); }
+      .menu.open { display:flex; }
+      .burger { display:block; }
+      .hero h1 { font-size:40px; }
+      .about, .contact-wrap { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#home" class="logo"><img src="logo.jpg" alt="Landmark Consultancy"></a>
+        <ul class="menu" id="menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="eyebrow">Real Estate & Investment Consultancy</div>
+      <h1>Find Your Next <span>Landmark</span> Investment</h1>
+      <p>Luxury flats, bungalows, land deals and club memberships. We guide you from the first enquiry to the final deal.</p>
+      <div class="btns">
+        <a href="#contact" class="btn btn-gold">Book a Free Consultation</a>
+        <a href="tel:+919510935509" class="btn btn-outline">Call +91 95109 35509</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="title">
+        <div class="eyebrow">What We Do</div>
+        <h2>Our Services</h2>
+        <div class="line"></div>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="icon">🏙️</div><h3>Luxury Flats</h3><p>Premium apartments in prime locations, picked to suit your lifestyle and budget.</p></div>
+        <div class="card"><div class="icon">🏡</div><h3>Bungalows & Villas</h3><p>Independent homes and villas for families who want space, privacy and comfort.</p></div>
+        <div class="card"><div class="icon">🌳</div><h3>Land Deals</h3><p>Verified land parcels for investment, farmhouses and development projects.</p></div>
+        <div class="card"><div class="icon">💎</div><h3>Club & Resort Memberships</h3><p>Premium club memberships and holiday investment plans with lifestyle benefits.</p></div>
+        <div class="card"><div class="icon">🤝</div><h3>Investment Advisory</h3><p>Honest guidance on where to invest, what to check and how to close safely.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why">
+    <div class="container">
+      <div class="title">
+        <div class="eyebrow">Why Choose Us</div>
+        <h2>Consultancy You Can Trust</h2>
+        <div class="line"></div>
+      </div>
+      <div class="grid">
+        <div class="why-item"><div class="num">01</div><h3>Verified Properties</h3><p>We check documents and approvals before we recommend a deal.</p></div>
+        <div class="why-item"><div class="num">02</div><h3>Personal Guidance</h3><p>One consultant from first call to registration, so you're never left alone.</p></div>
+        <div class="why-item"><div class="num">03</div><h3>Best Pricing</h3><p>Access to pre-launch offers and negotiated deals.</p></div>
+        <div class="why-item"><div class="num">04</div><h3>Free Consultation</h3><p>Talk to us about your goals at no cost and with no pressure.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container about">
+      <img src="logo.jpg" alt="Landmark Consultancy">
+      <div>
+        <div class="eyebrow">About Us</div>
+        <h2>Landmark Consultancy</h2>
+        <p>Landmark Consultancy is a real estate and investment consultancy based in Surat, Gujarat. We help buyers and investors find the right luxury homes, land and club memberships.</p>
+        <p>Our focus is simple: clear information, verified deals and a smooth experience from start to finish.</p>
+        <a href="#contact" class="btn btn-gold" style="margin-top:10px">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="title">
+        <div class="eyebrow">Contact Us</div>
+        <h2>Let's Talk About Your Investment</h2>
+        <div class="line"></div>
+      </div>
+      <div class="contact-wrap">
+        <div class="info-box">
+          <h3>Contact Details</h3>
+          <div class="info"><div class="ic">👤</div><div><small>Consultant</small><b>Neel Shah</b></div></div>
+          <div class="info"><div class="ic">📞</div><div><small>Phone</small><b><a href="tel:+919510935509">+91 95109 35509</a></b></div></div>
+          <div class="info"><div class="ic">💬</div><div><small>WhatsApp</small><b><a href="https://wa.me/919510935509" target="_blank">Chat on WhatsApp</a></b></div></div>
+          <div class="info"><div class="ic">📍</div><div><small>Location</small><b>Surat, Gujarat</b></div></div>
+        </div>
+
+        <form onsubmit="sendWhatsApp(event)">
+          <h3>Send an Enquiry</h3>
+          <input type="text" id="name" placeholder="Your Name" required>
+          <input type="tel" id="phone" placeholder="Your Phone Number" required>
+          <select id="interest">
+            <option>Luxury Flat</option>
+            <option>Bungalow / Villa</option>
+            <option>Land Deal</option>
+            <option>Club Membership / Investment Scheme</option>
+          </select>
+          <textarea id="msg" rows="4" placeholder="Your budget or requirement"></textarea>
+          <button type="submit" class="btn btn-gold">Send on WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <img src="logo.jpg" alt="Landmark Consultancy">
+    <p>© <span id="year"></span> Landmark Consultancy, Surat. All rights reserved.</p>
+  </footer>
+
+  <!-- WHATSAPP FLOATING BUTTON -->
+  <a class="wa" href="https://wa.me/919510935509" target="_blank" title="Chat on WhatsApp">💬</a>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('.menu a').forEach(a => a.onclick = () => document.getElementById('menu').classList.remove('open'));
+    function sendWhatsApp(e) {
+      e.preventDefault();
+      const text = `Hello Neel, I have an enquiry.%0AName: ${name.value}%0APhone: ${phone.value}%0AInterested in: ${interest.value}%0ARequirement: ${msg.value}`;
+      window.open(`https://wa.me/919510935509?text=${text}`, '_blank');
+    }
+  </script>
+</body>
+</html>
