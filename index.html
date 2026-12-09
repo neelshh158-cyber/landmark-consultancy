@@ -6,206 +6,391 @@
   <title>Landmark Consultancy | Luxury Real Estate & Investment Consultants, Surat</title>
   <meta name="description" content="Landmark Consultancy – luxury flats, bungalows, land deals and club memberships consultancy in Surat, Gujarat.">
   <link rel="icon" href="logo.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root { --gold:#b8913a; --gold-light:#d9b65c; --dark:#111; --text:#333; --muted:#777; --light:#f8f6f1; }
+    :root { --gold:#b8913a; --gold-light:#e2c27a; --dark:#111; --text:#333; --muted:#777; --light:#f8f6f1; }
     * { margin:0; padding:0; box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { font-family:'Poppins',sans-serif; color:var(--text); background:#fff; line-height:1.7; }
+    body { font-family:'Poppins',sans-serif; color:var(--text); background:#fff; line-height:1.7; overflow-x:hidden; }
     a { text-decoration:none; color:inherit; }
+    img { display:block; }
     .container { width:90%; max-width:1150px; margin:auto; }
-    h1,h2,h3 { font-family:'Cormorant Garamond',serif; color:var(--dark); line-height:1.2; }
-    .eyebrow { color:var(--gold); font-size:13px; letter-spacing:3px; text-transform:uppercase; font-weight:600; }
-    .btn { display:inline-block; padding:13px 30px; border-radius:40px; font-weight:500; font-size:15px; transition:.3s; }
+    h1,h2,h3 { font-family:'Cormorant Garamond',serif; color:var(--dark); line-height:1.15; font-weight:600; }
+    .eyebrow { color:var(--gold); font-size:12.5px; letter-spacing:4px; text-transform:uppercase; font-weight:600; }
+    .btn { display:inline-block; padding:14px 32px; border-radius:40px; font-weight:500; font-size:15px; transition:.35s; }
     .btn-gold { background:var(--gold); color:#fff; }
     .btn-gold:hover { background:var(--dark); }
-    .btn-outline { border:1.5px solid var(--gold); color:var(--gold); }
-    .btn-outline:hover { background:var(--gold); color:#fff; }
+    .btn-light { border:1.5px solid rgba(255,255,255,.8); color:#fff; }
+    .btn-light:hover { background:#fff; color:var(--dark); }
 
-    /* Header */
-    header { position:sticky; top:0; background:#fff; box-shadow:0 2px 15px rgba(0,0,0,.06); z-index:100; }
-    nav { display:flex; align-items:center; justify-content:space-between; height:80px; }
-    .logo img { height:60px; border-radius:8px; }
-    .menu { display:flex; gap:32px; list-style:none; }
-    .menu a { font-size:15px; font-weight:500; transition:.3s; }
-    .menu a:hover { color:var(--gold); }
-    .burger { display:none; font-size:28px; cursor:pointer; background:none; border:none; }
+    /* ---------- HEADER ---------- */
+    header { position:fixed; top:0; left:0; right:0; z-index:100; transition:background .4s, box-shadow .4s; }
+    header.solid { background:#fff; box-shadow:0 2px 20px rgba(0,0,0,.07); }
+    nav { display:flex; align-items:center; justify-content:space-between; height:84px; }
+    .logo img { height:58px; border-radius:8px; }
+    .menu { display:flex; gap:34px; list-style:none; }
+    .menu a { font-size:14.5px; font-weight:500; color:#fff; transition:.3s; letter-spacing:.5px; }
+    header.solid .menu a { color:var(--dark); }
+    .menu a:hover { color:var(--gold-light) !important; }
+    .burger { display:none; font-size:28px; cursor:pointer; background:none; border:none; color:#fff; }
+    header.solid .burger { color:var(--dark); }
 
-    /* Hero */
-    .hero { padding:110px 0 100px; text-align:center; background:linear-gradient(180deg,#fff 0%,var(--light) 100%); }
-    .hero h1 { font-size:58px; margin:18px 0; }
-    .hero h1 span { color:var(--gold); }
-    .hero p { max-width:640px; margin:0 auto 35px; color:var(--muted); font-size:17px; }
-    .hero .btns { display:flex; gap:15px; justify-content:center; flex-wrap:wrap; }
+    /* ---------- CINEMATIC HERO (scroll-driven) ---------- */
+    .hero { height:300vh; position:relative; }
+    .hero-sticky { position:sticky; top:0; height:100vh; overflow:hidden; }
+    .hero-img { position:absolute; inset:0; background:url('hero.jpg') center/cover no-repeat; transform:scale(1.35); will-change:transform; }
+    .hero-shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.38) 45%, rgba(0,0,0,.7) 100%); }
+    .hero-text { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#fff; padding:0 6%; }
+    .hero-text .line { opacity:0; transform:translateY(40px); transition:opacity .9s ease, transform .9s ease; }
+    .hero-text .line.show { opacity:1; transform:none; }
+    .hero-text .eyebrow { color:var(--gold-light); }
+    .hero-text h1 { color:#fff; font-size:clamp(42px,7vw,92px); margin:16px 0 10px; }
+    .hero-text h1 em { color:var(--gold-light); font-style:italic; }
+    .hero-text h1, .hero-text p, .hero-text .eyebrow { text-shadow:0 2px 24px rgba(0,0,0,.6); }
+    .hero-text p { font-size:clamp(15px,1.6vw,19px); font-weight:300; max-width:620px; margin:0 auto 34px; opacity:.92; }
+    .hero-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+    .scroll-hint { position:absolute; bottom:34px; left:50%; transform:translateX(-50%); color:#fff; font-size:11px; letter-spacing:3px; text-transform:uppercase; text-align:center; transition:opacity .5s; }
+    .scroll-hint span { display:block; width:1px; height:46px; background:rgba(255,255,255,.7); margin:10px auto 0; animation:drip 1.8s infinite; transform-origin:top; }
+    @keyframes drip { 0%{transform:scaleY(0)} 50%{transform:scaleY(1)} 100%{transform:scaleY(0); transform-origin:bottom} }
 
-    /* Sections */
-    section { padding:90px 0; }
-    .title { text-align:center; margin-bottom:55px; }
-    .title h2 { font-size:42px; margin-top:10px; }
-    .title .line { width:60px; height:2px; background:var(--gold); margin:18px auto 0; }
+    /* ---------- SECTIONS ---------- */
+    section { padding:110px 0; }
+    .title { text-align:center; margin-bottom:60px; }
+    .title h2 { font-size:clamp(34px,4.5vw,50px); margin-top:12px; }
+    .title .line { width:60px; height:2px; background:var(--gold); margin:20px auto 0; }
 
-    /* Services */
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; }
-    .card { border:1px solid #eee; border-radius:14px; padding:35px 28px; transition:.3s; background:#fff; }
-    .card:hover { border-color:var(--gold); transform:translateY(-6px); box-shadow:0 12px 30px rgba(184,145,58,.12); }
-    .card .icon { font-size:34px; margin-bottom:15px; }
-    .card h3 { font-size:24px; margin-bottom:10px; }
+    /* Reveal-on-scroll */
+    .reveal { opacity:0; transform:translateY(50px); transition:opacity 1s ease, transform 1s ease; }
+    .reveal.in { opacity:1; transform:none; }
+    .d1 { transition-delay:.12s } .d2 { transition-delay:.24s } .d3 { transition-delay:.36s } .d4 { transition-delay:.48s }
+
+    /* ---------- INTRO STATEMENT ---------- */
+    .statement { text-align:center; padding:130px 0 90px; }
+    .statement h2 { font-size:clamp(30px,4vw,52px); max-width:900px; margin:20px auto 0; font-weight:500; }
+    .statement h2 span { color:var(--gold); font-style:italic; }
+
+    /* ---------- FEATURED PROJECT (image expands on scroll) ---------- */
+    .feature { padding:40px 0 120px; }
+    .expand-wrap { height:150vh; position:relative; }
+    .expand-sticky { position:sticky; top:0; height:100vh; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .expand-img { width:100%; height:100%; background:url('showcase.jpg') center/cover no-repeat; clip-path:inset(18% 22% 18% 22% round 24px); will-change:clip-path; }
+    .expand-label { position:absolute; bottom:9%; left:0; right:0; text-align:center; color:#fff; opacity:0; transition:opacity .6s; }
+    .expand-label.show { opacity:1; }
+    .expand-label h3, .expand-label p { text-shadow:0 2px 18px rgba(0,0,0,.75); }
+    .expand-label h3 { color:#fff; font-size:clamp(34px,5vw,64px); }
+    .expand-label p { letter-spacing:4px; text-transform:uppercase; font-size:12.5px; color:var(--gold-light); }
+
+    .project { display:grid; grid-template-columns:1.1fr 1fr; gap:70px; align-items:center; margin-top:90px; }
+    .project-imgs { position:relative; height:520px; }
+    .project-imgs img { position:absolute; object-fit:cover; border-radius:18px; box-shadow:0 25px 60px rgba(0,0,0,.18); }
+    .project-imgs .a { width:62%; height:100%; left:0; top:0; }
+    .project-imgs .b { width:55%; height:52%; right:0; bottom:-30px; border:8px solid #fff; }
+    .project h2 { font-size:clamp(34px,4vw,48px); margin:12px 0 18px; }
+    .project p { color:var(--muted); margin-bottom:22px; }
+    .perks { list-style:none; margin-bottom:30px; }
+    .perks li { padding:12px 0; border-bottom:1px solid #eee; display:flex; gap:14px; align-items:center; font-size:15px; }
+    .perks li b { color:var(--dark); font-weight:600; }
+    .perks .ic { width:34px; height:34px; border-radius:50%; background:var(--light); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .price-tag { display:flex; gap:30px; margin-bottom:30px; }
+    .price-tag div small { display:block; font-size:12px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; }
+    .price-tag div b { font-family:'Cormorant Garamond',serif; font-size:34px; color:var(--dark); }
+    .price-tag div:last-child b { color:#aaa; text-decoration:line-through; }
+    .fine { font-size:11.5px; color:#999; margin-top:14px; }
+
+
+    /* ---------- FEATURED LISTINGS ---------- */
+    #featured { background:var(--light); }
+    .listings { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:28px; }
+    .listing { background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.06); transition:.4s; display:flex; flex-direction:column; }
+    .listing:hover { transform:translateY(-8px); box-shadow:0 22px 45px rgba(0,0,0,.12); }
+    .listing-img { height:240px; background:center/cover no-repeat; position:relative; }
+    .listing-img.soon { background:linear-gradient(135deg,#1c1a16,#3a3022); display:flex; align-items:center; justify-content:center; }
+    .soon-ic { font-size:56px; }
+    .tag { position:absolute; top:16px; left:16px; background:var(--gold); color:#fff; font-size:11.5px; letter-spacing:1.5px; text-transform:uppercase; padding:6px 14px; border-radius:20px; font-weight:600; }
+    .listing-body { padding:26px 26px 24px; display:flex; flex-direction:column; flex:1; }
+    .listing-body small { color:var(--gold); font-size:12px; letter-spacing:1.5px; text-transform:uppercase; font-weight:600; }
+    .listing-body h3 { font-size:28px; margin:6px 0 10px; }
+    .listing-body p { color:var(--muted); font-size:14.5px; flex:1; }
+    .listing-foot { display:flex; justify-content:space-between; align-items:center; border-top:1px solid #eee; margin-top:18px; padding-top:16px; }
+    .listing-foot b { font-family:'Cormorant Garamond',serif; font-size:24px; color:var(--dark); }
+    .listing-foot a { color:var(--gold); font-weight:600; font-size:14.5px; }
+
+
+    /* ---------- FEATURED CARD ---------- */
+    .feat-card { display:grid; grid-template-columns:1.25fr 1fr; background:#fff; border-radius:22px; overflow:hidden; box-shadow:0 14px 40px rgba(0,0,0,.08); cursor:pointer; transition:transform .45s, box-shadow .45s; max-width:1050px; margin:auto; }
+    .feat-card:hover { transform:translateY(-8px); box-shadow:0 26px 60px rgba(0,0,0,.14); }
+    .feat-img { min-height:400px; position:relative; overflow:hidden; }
+    .feat-img .bg { position:absolute; inset:0; background:center/cover no-repeat; transition:transform 1.2s ease; }
+    .feat-card:hover .feat-img .bg { transform:scale(1.08); }
+    .feat-img .tag, .feat-img .tap { z-index:2; }
+    .tap { position:absolute; bottom:18px; right:18px; background:rgba(0,0,0,.55); color:#fff; font-size:12.5px; padding:7px 14px; border-radius:20px; letter-spacing:.5px; backdrop-filter:blur(4px); }
+    .feat-body { padding:44px 40px; display:flex; flex-direction:column; justify-content:center; }
+    .feat-body small { color:var(--gold); font-size:12px; letter-spacing:2px; text-transform:uppercase; font-weight:600; }
+    .feat-body h3 { font-size:44px; margin:8px 0 12px; }
+    .feat-body p { color:var(--muted); font-size:15px; margin-bottom:24px; }
+    .feat-facts { display:flex; gap:28px; margin-bottom:28px; }
+    .feat-facts b { font-family:'Cormorant Garamond',serif; font-size:32px; color:var(--dark); display:block; line-height:1.1; }
+    .feat-facts span { font-size:12px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; }
+    .feat-body .btn { align-self:flex-start; }
+
+    /* ---------- PROJECT DETAIL VIEW ---------- */
+    .zoomer { position:fixed; z-index:500; background:center/cover no-repeat; border-radius:22px; transition:top .8s cubic-bezier(.7,0,.2,1), left .8s cubic-bezier(.7,0,.2,1), width .8s cubic-bezier(.7,0,.2,1), height .8s cubic-bezier(.7,0,.2,1), border-radius .8s; }
+    .pd { position:fixed; inset:0; z-index:400; background:#fff; overflow-y:auto; visibility:hidden; opacity:0; transition:opacity .35s; }
+    .pd.open { visibility:visible; opacity:1; }
+    body.lock { overflow:hidden; }
+    .pd-close { position:fixed; top:22px; right:24px; z-index:450; width:50px; height:50px; border-radius:50%; border:none; background:rgba(255,255,255,.92); font-size:22px; cursor:pointer; box-shadow:0 4px 18px rgba(0,0,0,.2); display:none; }
+    .pd.open ~ .pd-close { display:block; }
+    .pd-stage-wrap { height:500vh; position:relative; }
+    .pd-stage { position:sticky; top:0; height:100vh; overflow:hidden; background:#000; }
+    .pd-layer { position:absolute; inset:0; background:center/cover no-repeat; opacity:0; transform:scale(1.25); will-change:transform,opacity; }
+    .pd-layer:first-child { opacity:1; }
+    .pd-shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.05) 40%,rgba(0,0,0,.7)); }
+    .pd-cap { position:absolute; left:6%; right:6%; bottom:12%; color:#fff; opacity:0; transform:translateY(30px); transition:opacity .6s, transform .6s; }
+    .pd-cap.show { opacity:1; transform:none; }
+    .pd-cap small { color:var(--gold-light); letter-spacing:4px; text-transform:uppercase; font-size:12.5px; font-weight:600; }
+    .pd-cap h2 { color:#fff; font-size:clamp(38px,6vw,84px); font-weight:600; margin-top:8px; text-shadow:0 2px 20px rgba(0,0,0,.5); }
+    .pd-cap p { font-size:clamp(15px,1.6vw,19px); font-weight:300; max-width:560px; margin-top:8px; text-shadow:0 1px 10px rgba(0,0,0,.6); }
+    .pd-progress { position:absolute; right:28px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:10px; }
+    .pd-progress i { width:3px; height:34px; background:rgba(255,255,255,.35); border-radius:2px; transition:background .3s; }
+    .pd-progress i.on { background:var(--gold-light); }
+    .pd-hint { position:absolute; bottom:28px; left:50%; transform:translateX(-50%); color:#fff; font-size:11px; letter-spacing:3px; text-transform:uppercase; opacity:.85; transition:opacity .4s; }
+
+    .pd-details { padding:100px 0 120px; }
+    .pd-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:60px; }
+    .pd-details h2 { font-size:clamp(34px,4vw,50px); margin:10px 0 18px; }
+    .pd-details p.lead { color:var(--muted); font-size:16px; margin-bottom:30px; }
+    .pd-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:36px; }
+    .pd-stats div { background:var(--light); border-radius:14px; padding:18px 10px; text-align:center; }
+    .pd-stats b { font-family:'Cormorant Garamond',serif; font-size:30px; color:var(--dark); display:block; line-height:1.1; }
+    .pd-stats span { font-size:11.5px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; }
+    .pd-bar { height:8px; background:#eee; border-radius:6px; overflow:hidden; margin:8px 0 34px; }
+    .pd-bar i { display:block; height:100%; width:33.3%; background:var(--gold); border-radius:6px; }
+    .pd-benefits { list-style:none; }
+    .pd-benefits li { display:flex; gap:16px; padding:16px 0; border-bottom:1px solid #eee; }
+    .pd-benefits .ic { width:44px; height:44px; border-radius:50%; background:var(--light); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+    .pd-benefits b { display:block; color:var(--dark); font-size:16px; }
+    .pd-benefits span { color:var(--muted); font-size:14px; }
+    .pd-side { background:var(--dark); color:#fff; border-radius:20px; padding:38px; align-self:start; position:sticky; top:30px; }
+    .pd-side small { color:var(--gold-light); letter-spacing:3px; text-transform:uppercase; font-size:12px; font-weight:600; }
+    .pd-price { display:flex; gap:26px; margin:12px 0 22px; }
+    .pd-price b { font-family:'Cormorant Garamond',serif; font-size:42px; color:#fff; display:block; line-height:1.1; }
+    .pd-price div:last-child b { color:#888; text-decoration:line-through; font-size:32px; }
+    .pd-price span { font-size:12px; color:#aaa; text-transform:uppercase; letter-spacing:1px; }
+    .pd-side .save { background:rgba(226,194,122,.15); color:var(--gold-light); padding:12px 16px; border-radius:10px; font-size:14px; margin-bottom:24px; }
+    .pd-side .loc { font-size:14px; color:#ccc; line-height:1.7; margin-bottom:26px; }
+    .pd-side .btn { width:100%; text-align:center; margin-bottom:12px; }
+    .pd-side .btn-light { border-color:rgba(255,255,255,.4); }
+    .pd-gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:60px; }
+    .pd-gallery div { height:200px; border-radius:14px; background:center/cover no-repeat; transition:transform .4s; }
+    .pd-gallery div:hover { transform:scale(1.03); }
+
+    @media (max-width:900px) {
+      .feat-card { grid-template-columns:1fr; }
+      .feat-img { min-height:260px; }
+      .feat-body { padding:30px 26px; }
+      .pd-grid { grid-template-columns:1fr; }
+      .pd-stats { grid-template-columns:repeat(2,1fr); }
+      .pd-gallery { grid-template-columns:repeat(2,1fr); }
+      .pd-side { position:static; }
+    }
+
+    /* ---------- PARALLAX BAND ---------- */
+    .band { height:80vh; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; text-align:center; }
+    .band-img { position:absolute; left:0; right:0; top:-20%; height:140%; background:url('band.jpg') center/cover no-repeat; will-change:transform; }
+    .band::after { content:''; position:absolute; inset:0; background:rgba(0,0,0,.42); }
+    .band-text { position:relative; z-index:2; color:#fff; padding:0 6%; }
+    .band-text h2 { color:#fff; font-size:clamp(34px,5vw,64px); font-weight:500; }
+    .band-text h2 em { color:var(--gold-light); }
+
+    /* ---------- SERVICES ---------- */
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:26px; }
+    .card { border:1px solid #eee; border-radius:16px; padding:38px 30px; transition:.4s; background:#fff; }
+    .card:hover { border-color:var(--gold); transform:translateY(-8px); box-shadow:0 18px 40px rgba(184,145,58,.13); }
+    .card .num { font-family:'Cormorant Garamond',serif; color:var(--gold); font-size:18px; font-weight:600; }
+    .card h3 { font-size:26px; margin:10px 0 10px; }
     .card p { color:var(--muted); font-size:14.5px; }
 
-    /* Why us */
-    .why { background:var(--light); }
-    .why-item { text-align:center; padding:20px; }
-    .why-item .num { font-family:'Cormorant Garamond',serif; font-size:46px; color:var(--gold); font-weight:700; }
-    .why-item h3 { font-size:22px; margin:5px 0 8px; }
-    .why-item p { color:var(--muted); font-size:14.5px; }
+    /* ---------- STATS ---------- */
+    .stats { background:var(--light); padding:90px 0; }
+    .stats .grid { text-align:center; }
+    .stat b { font-family:'Cormorant Garamond',serif; font-size:56px; color:var(--gold); display:block; line-height:1; }
+    .stat span { font-size:14px; color:var(--muted); letter-spacing:1px; }
 
-    /* About */
-    .about { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
-    .about img { width:100%; border-radius:16px; }
-    .about h2 { font-size:40px; margin:10px 0 20px; }
-    .about p { color:var(--muted); margin-bottom:15px; }
-
-    /* Contact */
-    .contact { background:var(--light); }
+    /* ---------- CONTACT ---------- */
     .contact-wrap { display:grid; grid-template-columns:1fr 1.2fr; gap:40px; }
-    .info-box { background:#fff; border-radius:16px; padding:40px; }
-    .info-box h3 { font-size:30px; margin-bottom:25px; }
-    .person { border-bottom:1px solid #eee; padding-bottom:18px; margin-bottom:22px; }
-    .info { display:flex; gap:15px; margin-bottom:18px; align-items:flex-start; }
-    .info .ic { width:46px; height:46px; border-radius:50%; background:var(--gold); color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
-    .info small { color:var(--muted); display:block; font-size:13px; }
+    .info-box, form { background:var(--light); border-radius:18px; padding:42px; }
+    .info-box h3, form h3 { font-size:32px; margin-bottom:24px; }
+    .person { border-bottom:1px solid #e6e0d2; padding-bottom:16px; margin-bottom:20px; }
+    .info { display:flex; gap:15px; margin-bottom:16px; align-items:center; }
+    .info .ic { width:46px; height:46px; border-radius:50%; background:var(--gold); color:#fff; display:flex; align-items:center; justify-content:center; font-size:19px; flex-shrink:0; }
+    .info small { color:var(--muted); display:block; font-size:12.5px; }
     .info b { font-size:17px; font-weight:600; }
     .info b a:hover { color:var(--gold); }
-    form { background:#fff; border-radius:16px; padding:40px; }
-    form h3 { font-size:30px; margin-bottom:20px; }
-    input, select, textarea { width:100%; padding:14px 16px; margin-bottom:15px; border:1px solid #ddd; border-radius:10px; font-family:inherit; font-size:15px; }
+    input, select, textarea { width:100%; padding:14px 16px; margin-bottom:15px; border:1px solid #e0dacb; border-radius:10px; font-family:inherit; font-size:15px; background:#fff; }
     input:focus, select:focus, textarea:focus { outline:none; border-color:var(--gold); }
     form button { border:none; cursor:pointer; width:100%; }
 
-    /* Footer */
-    footer { background:var(--dark); color:#bbb; text-align:center; padding:35px 0; font-size:14px; }
-    footer img { height:70px; border-radius:8px; margin-bottom:12px; }
+    /* ---------- FOOTER ---------- */
+    footer { background:var(--dark); color:#aaa; text-align:center; padding:50px 0 40px; font-size:14px; }
+    footer img { height:80px; border-radius:8px; margin:0 auto 14px; }
 
-    /* WhatsApp button */
-    .wa { position:fixed; bottom:25px; right:25px; background:#25d366; color:#fff; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:30px; box-shadow:0 5px 20px rgba(0,0,0,.2); z-index:200; }
+    .wa { position:fixed; bottom:25px; right:25px; background:#25d366; color:#fff; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px; box-shadow:0 5px 20px rgba(0,0,0,.25); z-index:200; }
 
-    /* Mobile */
-    @media (max-width:850px) {
-      .menu { display:none; position:absolute; top:80px; left:0; right:0; background:#fff; flex-direction:column; text-align:center; padding:20px 0; gap:18px; box-shadow:0 10px 20px rgba(0,0,0,.08); }
+    /* ---------- MOBILE ---------- */
+    @media (max-width:900px) {
+      .menu { display:none; position:absolute; top:84px; left:0; right:0; background:#fff; flex-direction:column; text-align:center; padding:22px 0; gap:18px; box-shadow:0 10px 20px rgba(0,0,0,.08); }
+      .menu a { color:var(--dark) !important; }
       .menu.open { display:flex; }
       .burger { display:block; }
-      .hero h1 { font-size:40px; }
-      .about, .contact-wrap { grid-template-columns:1fr; }
+      .project, .contact-wrap { grid-template-columns:1fr; }
+      .project-imgs { height:380px; }
+      .expand-img { background-position:center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .hero-text .line { opacity:1 !important; transform:none !important; transition:none !important; }
     }
   </style>
 </head>
 <body>
 
   <!-- HEADER -->
-  <header>
+  <header id="header">
     <div class="container">
       <nav>
         <a href="#home" class="logo"><img src="logo.jpg" alt="Landmark Consultancy"></a>
         <ul class="menu" id="menu">
           <li><a href="#home">Home</a></li>
+          <li><a href="#featured">Featured</a></li>
           <li><a href="#services">Services</a></li>
-          <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
-        <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+        <button class="burger" id="burger" aria-label="Menu">☰</button>
       </nav>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="container">
-      <div class="eyebrow">Real Estate & Investment Consultancy</div>
-      <h1>Find Your Next <span>Landmark</span> Investment</h1>
-      <p>Luxury flats, bungalows, land deals and club memberships. We guide you from the first enquiry to the final deal.</p>
-      <div class="btns">
-        <a href="#contact" class="btn btn-gold">Book a Free Consultation</a>
-        <a href="tel:+919510935509" class="btn btn-outline">Call +91 95109 35509</a>
+  <!-- CINEMATIC HERO -->
+  <section class="hero" id="home" style="padding:0">
+    <div class="hero-sticky">
+      <div class="hero-img" id="heroImg"></div>
+      <div class="hero-shade" id="heroShade"></div>
+      <div class="hero-text">
+        <div class="eyebrow line" data-at="0">Landmark Consultancy · Surat</div>
+        <h1 class="line" data-at="0">Where Luxury<br>Meets <em>Landmark</em></h1>
+        <p class="line" data-at="0.15">Luxury flats, bungalows, land deals and club memberships, with expert guidance from the first enquiry to the final deal.</p>
+        <div class="hero-btns line" data-at="0.3">
+          <a href="#contact" class="btn btn-gold">Book a Free Consultation</a>
+          <a href="#featured" class="btn btn-light">View Featured Project</a>
+        </div>
       </div>
+      <div class="scroll-hint" id="scrollHint">Scroll<span></span></div>
     </div>
   </section>
+
+  <!-- STATEMENT -->
+  <div class="statement container">
+    <div class="eyebrow reveal">Our Promise</div>
+    <h2 class="reveal d1">We don't just sell property. We help you find a place that becomes your <span>landmark</span>.</h2>
+  </div>
+
+  <!-- FEATURED PROJECT -->
+  <section class="feature" style="padding:0">
+    <div class="expand-wrap" id="expandWrap">
+      <div class="expand-sticky">
+        <div class="expand-img" id="expandImg"></div>
+        <div class="expand-label" id="expandLabel">
+          <p>Flats · Bungalows · Land · Club Memberships</p>
+          <h3>Luxury Living, Curated</h3>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PARALLAX BAND -->
+  <div class="band">
+    <div class="band-img" id="bandImg"></div>
+    <div class="band-text reveal">
+      <div class="eyebrow" style="color:var(--gold-light)">Surat · Gujarat</div>
+      <h2>Your next address,<br><em>carefully chosen.</em></h2>
+    </div>
+  </div>
 
   <!-- SERVICES -->
   <section id="services">
     <div class="container">
       <div class="title">
-        <div class="eyebrow">What We Do</div>
-        <h2>Our Services</h2>
-        <div class="line"></div>
+        <div class="eyebrow reveal">What We Do</div>
+        <h2 class="reveal d1">Our Services</h2>
+        <div class="line reveal d2"></div>
       </div>
       <div class="grid">
-        <div class="card"><div class="icon">🏙️</div><h3>Luxury Flats</h3><p>Premium apartments in prime locations, picked to suit your lifestyle and budget.</p></div>
-        <div class="card"><div class="icon">🏡</div><h3>Bungalows & Villas</h3><p>Independent homes and villas for families who want space, privacy and comfort.</p></div>
-        <div class="card"><div class="icon">🌳</div><h3>Land Deals</h3><p>Verified land parcels for investment, farmhouses and development projects.</p></div>
-        <div class="card"><div class="icon">💎</div><h3>Club & Resort Memberships</h3><p>Premium club memberships and holiday investment plans with lifestyle benefits.</p></div>
-        <div class="card"><div class="icon">🤝</div><h3>Investment Advisory</h3><p>Honest guidance on where to invest, what to check and how to close safely.</p></div>
+        <div class="card reveal"><div class="num">01</div><h3>Luxury Flats</h3><p>Premium apartments in prime locations, picked to suit your lifestyle and budget.</p></div>
+        <div class="card reveal d1"><div class="num">02</div><h3>Bungalows &amp; Villas</h3><p>Independent homes and villas for families who want space, privacy and comfort.</p></div>
+        <div class="card reveal d2"><div class="num">03</div><h3>Land Deals</h3><p>Verified land parcels for investment, farmhouses and development projects.</p></div>
+        <div class="card reveal"><div class="num">04</div><h3>Club &amp; Resort Memberships</h3><p>Premium club memberships and holiday investment plans with lifestyle benefits.</p></div>
+        <div class="card reveal d1"><div class="num">05</div><h3>Investment Advisory</h3><p>Honest guidance on where to invest, what to check and how to close safely.</p></div>
+        <div class="card reveal d2"><div class="num">06</div><h3>Site Visits</h3><p>We take you to every shortlisted property and walk you through it in person.</p></div>
       </div>
+    </div>
+  </section>
+
+
+  <!-- FEATURED PROJECTS -->
+  <section id="featured">
+    <div class="container">
+      <div class="title">
+        <div class="eyebrow reveal">Handpicked For You</div>
+        <h2 class="reveal d1">Featured Projects</h2>
+        <div class="line reveal d2"></div>
+      </div>
+      <div class="feat-card reveal" id="sfCard" tabindex="0" role="button" aria-label="Open Secret Forest details">
+        <div class="feat-img" id="sfCardImg"><div class="bg" style="background-image:url('front.jpg')"></div><span class="tag">Pre-launch</span><span class="tap">Tap to explore ↗</span></div>
+        <div class="feat-body">
+          <small>Studio Villas · Narthan, Surat</small>
+          <h3>Secret Forest</h3>
+          <p>700 sq ft studio villas by The Cube Club, set in a private forest with lantern-lit pathways and a resort-style pool.</p>
+          <div class="feat-facts"><div><b>₹40 L</b><span>Pre-launch</span></div><div><b>700</b><span>sq ft</span></div><div><b>72</b><span>villas left</span></div></div>
+          <span class="btn btn-gold">View Project →</span>
+        </div>
+      </div>
+      <p class="fine" style="text-align:center;margin-top:26px">*Benefits are offered by The Cube Club under its own terms. Prices and offers as communicated by the developer and may change. Images are artistic renderings.</p>
     </div>
   </section>
 
   <!-- WHY US -->
-  <section class="why">
-    <div class="container">
-      <div class="title">
-        <div class="eyebrow">Why Choose Us</div>
-        <h2>Consultancy You Can Trust</h2>
-        <div class="line"></div>
-      </div>
-      <div class="grid">
-        <div class="why-item"><div class="num">01</div><h3>Verified Properties</h3><p>We check documents and approvals before we recommend a deal.</p></div>
-        <div class="why-item"><div class="num">02</div><h3>Personal Guidance</h3><p>One consultant from first call to registration, so you're never left alone.</p></div>
-        <div class="why-item"><div class="num">03</div><h3>Best Pricing</h3><p>Access to pre-launch offers and negotiated deals.</p></div>
-        <div class="why-item"><div class="num">04</div><h3>Free Consultation</h3><p>Talk to us about your goals at no cost and with no pressure.</p></div>
-      </div>
+  <div class="stats">
+    <div class="container grid">
+      <div class="stat reveal"><b>01</b><span>Verified properties only</span></div>
+      <div class="stat reveal d1"><b>02</b><span>One consultant, start to finish</span></div>
+      <div class="stat reveal d2"><b>03</b><span>Pre-launch &amp; negotiated pricing</span></div>
+      <div class="stat reveal d3"><b>04</b><span>Free consultation</span></div>
     </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="container about">
-      <img src="logo.jpg" alt="Landmark Consultancy">
-      <div>
-        <div class="eyebrow">About Us</div>
-        <h2>Landmark Consultancy</h2>
-        <p>Landmark Consultancy is a real estate and investment consultancy based in Surat, Gujarat. We help buyers and investors find the right luxury homes, land and club memberships.</p>
-        <p>Our focus is simple: clear information, verified deals and a smooth experience from start to finish.</p>
-        <a href="#contact" class="btn btn-gold" style="margin-top:10px">Get in Touch</a>
-      </div>
-    </div>
-  </section>
+  </div>
 
   <!-- CONTACT -->
-  <section class="contact" id="contact">
+  <section id="contact">
     <div class="container">
       <div class="title">
-        <div class="eyebrow">Contact Us</div>
-        <h2>Let's Talk About Your Investment</h2>
-        <div class="line"></div>
+        <div class="eyebrow reveal">Contact Us</div>
+        <h2 class="reveal d1">Let's Talk About Your Investment</h2>
+        <div class="line reveal d2"></div>
       </div>
       <div class="contact-wrap">
-        <div class="info-box">
+        <div class="info-box reveal">
           <h3>Contact Details</h3>
-
           <div class="person">
             <div class="info"><div class="ic">👤</div><div><small>Consultant</small><b>Neel Shah</b></div></div>
             <div class="info"><div class="ic">📞</div><div><small>Phone</small><b><a href="tel:+919510935509">+91 95109 35509</a></b></div></div>
           </div>
-
           <div class="person">
             <div class="info"><div class="ic">👤</div><div><small>Consultant</small><b>Madhav Kapadia</b></div></div>
             <div class="info"><div class="ic">📞</div><div><small>Phone</small><b><a href="tel:+918160189820">+91 81601 89820</a></b></div></div>
           </div>
-
           <div class="info"><div class="ic">💬</div><div><small>WhatsApp</small><b><a href="https://wa.me/919510935509" target="_blank">Chat on WhatsApp</a></b></div></div>
           <div class="info"><div class="ic">📍</div><div><small>Location</small><b>Surat, Gujarat</b></div></div>
         </div>
 
-        <form id="enquiryForm">
+        <form id="enquiryForm" class="reveal d1">
           <h3>Send an Enquiry</h3>
           <input type="text" id="custName" placeholder="Your Name" required>
           <input type="tel" id="custPhone" placeholder="Your Phone Number" required>
@@ -214,6 +399,7 @@
             <option>Bungalow / Villa</option>
             <option>Land Deal</option>
             <option>Club Membership / Investment Scheme</option>
+            <option>Secret Forest Villa</option>
           </select>
           <textarea id="custMsg" rows="4" placeholder="Your budget or requirement"></textarea>
           <button type="submit" class="btn btn-gold">Send on WhatsApp</button>
@@ -228,32 +414,200 @@
     <p>© <span id="year"></span> Landmark Consultancy, Surat. All rights reserved.</p>
   </footer>
 
-  <!-- WHATSAPP FLOATING BUTTON -->
+
+  <!-- SECRET FOREST DETAIL VIEW -->
+  <div class="pd" id="pd" aria-hidden="true">
+    <div class="pd-stage-wrap" id="pdWrap">
+      <div class="pd-stage">
+        <div class="pd-layer" style="background-image:url('front.jpg')"></div>
+        <div class="pd-layer" style="background-image:url('path.jpg')"></div>
+        <div class="pd-layer" style="background-image:url('pool.jpg')"></div>
+        <div class="pd-layer" style="background-image:url('cover.jpg')"></div>
+        <div class="pd-shade"></div>
+        <div class="pd-cap"><small>The Cube Club · Narthan, Surat</small><h2>Secret Forest</h2><p>A private forest retreat of 108 studio villas.</p></div>
+        <div class="pd-cap"><small>Walk In</small><h2>Lantern-lit pathways</h2><p>Stone walkways, tall trees and landscaped gardens around every villa.</p></div>
+        <div class="pd-cap"><small>Unwind</small><h2>Resort-style pool</h2><p>Wooden decks and a lit pool, steps from your door.</p></div>
+        <div class="pd-cap"><small>Own It</small><h2>From ₹40 Lakh</h2><p>Pre-launch price, ₹55 Lakh after launch. 72 of 108 villas still available.</p></div>
+        <div class="pd-progress"><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="pd-hint" id="pdHint">Scroll to explore ↓</div>
+      </div>
+    </div>
+
+    <div class="pd-details">
+      <div class="container">
+        <div class="pd-grid">
+          <div>
+            <div class="eyebrow">Project Details</div>
+            <h2>Secret Forest Studio Villas</h2>
+            <p class="lead">Secret Forest is a gated collection of studio villas set among tall trees, landscaped gardens and lantern-lit stone pathways. Each villa is designed to work as a weekend home, a holiday stay and an investment.</p>
+            <div class="pd-stats">
+              <div><b>700</b><span>sq ft</span></div>
+              <div><b>108</b><span>Total villas</span></div>
+              <div><b>36</b><span>Sold</span></div>
+              <div><b>72</b><span>Available</span></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)"><span>36 of 108 sold</span><span>72 remaining</span></div>
+            <div class="pd-bar"><i></i></div>
+            <div class="eyebrow" style="margin-bottom:6px">Owner Benefits*</div>
+            <ul class="pd-benefits">
+              <li><span class="ic">🏡</span><div><b>Monthly rental programme</b><span>Rental income offered by the developer under its rental agreement.</span></div></li>
+              <li><span class="ic">🌴</span><div><b>15 free nights every year</b><span>Holiday stays at the club's resorts, every year you own the villa.</span></div></li>
+              <li><span class="ic">🎉</span><div><b>1 personal event every year</b><span>Venue and basic decoration free. Food charged separately.</span></div></li>
+              <li><span class="ic">💍</span><div><b>₹25 Lakh destination wedding</b><span>Launch offer, and it can be transferred to anyone.</span></div></li>
+            </ul>
+            <p class="fine">*Benefits are provided by The Cube Club under its own agreement and terms. Please read the developer's agreement before booking. Prices and offers may change. Images are artistic renderings.</p>
+          </div>
+          <aside class="pd-side">
+            <small>Pricing</small>
+            <div class="pd-price"><div><b>₹40 L</b><span>Pre-launch</span></div><div><b>₹55 L</b><span>After launch</span></div></div>
+            <div class="save">Book at pre-launch and pay ₹15 Lakh less than the launch price.</div>
+            <small>Location</small>
+            <p class="loc">Jahangirpura–Dandi Road, Narthan,<br>Taluka Olpad, Surat, Gujarat</p>
+            <a href="#contact" class="btn btn-gold" id="pdEnquire">Enquire Now</a>
+            <a href="https://wa.me/919510935509?text=Hi%20Neel%2C%20I%27m%20interested%20in%20Secret%20Forest%20villas." target="_blank" class="btn btn-light">WhatsApp Neel</a>
+          </aside>
+        </div>
+        <div class="pd-gallery">
+          <div style="background-image:url('front.jpg')"></div>
+          <div style="background-image:url('path.jpg')"></div>
+          <div style="background-image:url('pool.jpg')"></div>
+          <div style="background-image:url('cover.jpg')"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="pd-close" id="pdClose" aria-label="Close">✕</button>
+
   <a class="wa" href="https://wa.me/919510935509" target="_blank" title="Chat on WhatsApp">💬</a>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    document.querySelectorAll('.menu a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        document.getElementById('menu').classList.remove('open');
+    // Mobile menu
+    var menu = document.getElementById('menu');
+    document.getElementById('burger').addEventListener('click', function () { menu.classList.toggle('open'); });
+    menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { menu.classList.remove('open'); }); });
+
+    // Scroll-driven effects
+    var header = document.getElementById('header');
+    var hero = document.getElementById('home');
+    var heroImg = document.getElementById('heroImg');
+    var heroShade = document.getElementById('heroShade');
+    var heroLines = document.querySelectorAll('.hero-text .line');
+    var hint = document.getElementById('scrollHint');
+    var expandWrap = document.getElementById('expandWrap');
+    var expandImg = document.getElementById('expandImg');
+    var expandLabel = document.getElementById('expandLabel');
+    var bandImg = document.getElementById('bandImg');
+
+    function clamp(v) { return Math.max(0, Math.min(1, v)); }
+
+    function onScroll() {
+      var y = window.scrollY, vh = window.innerHeight;
+
+      // Header turns white after the hero
+      header.classList.toggle('solid', y > hero.offsetHeight - vh - 10);
+
+      // Hero: slow zoom-out + text appears in stages
+      var p = clamp(y / (hero.offsetHeight - vh));
+      heroImg.style.transform = 'scale(' + (1.35 - 0.35 * p) + ')';
+      heroShade.style.opacity = 1 - p * 0.35;
+      heroLines.forEach(function (el) { el.classList.toggle('show', p >= parseFloat(el.dataset.at) - 0.001); });
+      hint.style.opacity = p > 0.05 ? 0 : 1;
+
+      // Featured image grows from a card to full screen
+      var r = expandWrap.getBoundingClientRect();
+      var e = clamp(-r.top / (expandWrap.offsetHeight - vh));
+      var side = 22 * (1 - e), top = 18 * (1 - e), round = 24 * (1 - e);
+      expandImg.style.clipPath = 'inset(' + top + '% ' + side + '% ' + top + '% ' + side + '% round ' + round + 'px)';
+      expandLabel.classList.toggle('show', e > 0.75);
+
+      // Parallax band
+      var b = bandImg.parentElement.getBoundingClientRect();
+      if (b.top < vh && b.bottom > 0) bandImg.style.transform = 'translateY(' + (b.top * -0.18) + 'px)';
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+
+    // Fade-up reveals
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+
+    // ---------- Secret Forest detail view ----------
+    var pdEl = document.getElementById('pd'), pdWrap = document.getElementById('pdWrap');
+    var layers = pdEl.querySelectorAll('.pd-layer'), caps = pdEl.querySelectorAll('.pd-cap');
+    var dots = pdEl.querySelectorAll('.pd-progress i'), pdHint = document.getElementById('pdHint');
+    var cardImg = document.getElementById('sfCardImg');
+
+    function pdScroll() {
+      var vh = window.innerHeight;
+      var p = Math.max(0, Math.min(0.9999, pdEl.scrollTop / (pdWrap.offsetHeight - vh)));
+      var n = layers.length, seg = p * n, idx = Math.floor(seg), t = seg - idx;
+      layers.forEach(function (L, i) {
+        var local = Math.max(0, Math.min(1, seg - i));        // 0→1 while this layer is on screen
+        var op = i < idx ? 0 : (i === idx ? 1 : 0);
+        if (i === idx + 1 && t > 0.75) op = (t - 0.75) / 0.25; // crossfade into next layer
+        if (i === idx && t > 0.75 && idx < n - 1) op = 1;
+        L.style.opacity = op;
+        L.style.transform = 'scale(' + (1.25 - 0.25 * local) + ')';
       });
+      caps.forEach(function (c, i) { c.classList.toggle('show', i === idx && t < 0.8); });
+      dots.forEach(function (d, i) { d.classList.toggle('on', i <= idx); });
+      pdHint.style.opacity = p > 0.02 ? 0 : 0.85;
+    }
+    pdEl.addEventListener('scroll', pdScroll, { passive: true });
+
+    function openProject() {
+      var r = cardImg.getBoundingClientRect();
+      var z = document.createElement('div');
+      z.className = 'zoomer';
+      z.style.backgroundImage = "url('front.jpg')";
+      z.style.top = r.top + 'px'; z.style.left = r.left + 'px';
+      z.style.width = r.width + 'px'; z.style.height = r.height + 'px';
+      document.body.appendChild(z);
+      z.getBoundingClientRect();
+      z.style.top = '0px'; z.style.left = '0px';
+      z.style.width = '100vw'; z.style.height = '100vh'; z.style.borderRadius = '0px';
+      document.body.classList.add('lock');
+      setTimeout(function () {
+        pdEl.scrollTop = 0; pdScroll();
+        pdEl.classList.add('open'); pdEl.setAttribute('aria-hidden', 'false');
+        setTimeout(function () { z.remove(); }, 400);
+      }, 820);
+    }
+    function closeProject() {
+      pdEl.classList.remove('open'); pdEl.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('lock');
+    }
+    var sfCard = document.getElementById('sfCard');
+    sfCard.addEventListener('click', openProject);
+    sfCard.addEventListener('keydown', function (e) { if (e.key === 'Enter') openProject(); });
+    document.getElementById('pdClose').addEventListener('click', closeProject);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeProject(); });
+    document.getElementById('pdEnquire').addEventListener('click', function (e) {
+      e.preventDefault(); closeProject();
+      document.getElementById('custInterest').value = 'Secret Forest Villa';
+      setTimeout(function () { document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }, 100);
     });
 
+    // Enquire buttons pre-select the interest
+    document.querySelectorAll('[data-interest]').forEach(function (a) {
+      a.addEventListener('click', function () { document.getElementById('custInterest').value = a.dataset.interest; });
+    });
+
+    // Enquiry form → WhatsApp
     document.getElementById('enquiryForm').addEventListener('submit', function (e) {
       e.preventDefault();
-      var custName = document.getElementById('custName').value.trim();
-      var custPhone = document.getElementById('custPhone').value.trim();
-      var custInterest = document.getElementById('custInterest').value;
-      var custMsg = document.getElementById('custMsg').value.trim() || '-';
-
       var text =
         'Hello Neel, I have an enquiry.\n' +
-        'Name: ' + custName + '\n' +
-        'Phone: ' + custPhone + '\n' +
-        'Interested in: ' + custInterest + '\n' +
-        'Requirement: ' + custMsg;
-
+        'Name: ' + document.getElementById('custName').value.trim() + '\n' +
+        'Phone: ' + document.getElementById('custPhone').value.trim() + '\n' +
+        'Interested in: ' + document.getElementById('custInterest').value + '\n' +
+        'Requirement: ' + (document.getElementById('custMsg').value.trim() || '-');
       window.open('https://wa.me/919510935509?text=' + encodeURIComponent(text), '_blank');
     });
   </script>
