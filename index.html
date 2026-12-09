@@ -70,10 +70,12 @@
     .contact-wrap { display:grid; grid-template-columns:1fr 1.2fr; gap:40px; }
     .info-box { background:#fff; border-radius:16px; padding:40px; }
     .info-box h3 { font-size:30px; margin-bottom:25px; }
-    .info { display:flex; gap:15px; margin-bottom:22px; align-items:flex-start; }
+    .person { border-bottom:1px solid #eee; padding-bottom:18px; margin-bottom:22px; }
+    .info { display:flex; gap:15px; margin-bottom:18px; align-items:flex-start; }
     .info .ic { width:46px; height:46px; border-radius:50%; background:var(--gold); color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
     .info small { color:var(--muted); display:block; font-size:13px; }
     .info b { font-size:17px; font-weight:600; }
+    .info b a:hover { color:var(--gold); }
     form { background:#fff; border-radius:16px; padding:40px; }
     form h3 { font-size:30px; margin-bottom:20px; }
     input, select, textarea { width:100%; padding:14px 16px; margin-bottom:15px; border:1px solid #ddd; border-radius:10px; font-family:inherit; font-size:15px; }
@@ -188,23 +190,32 @@
       <div class="contact-wrap">
         <div class="info-box">
           <h3>Contact Details</h3>
-          <div class="info"><div class="ic">👤</div><div><small>Consultant</small><b>Neel Shah</b></div></div>
-          <div class="info"><div class="ic">📞</div><div><small>Phone</small><b><a href="tel:+919510935509">+91 95109 35509</a></b></div></div>
+
+          <div class="person">
+            <div class="info"><div class="ic">👤</div><div><small>Consultant</small><b>Neel Shah</b></div></div>
+            <div class="info"><div class="ic">📞</div><div><small>Phone</small><b><a href="tel:+919510935509">+91 95109 35509</a></b></div></div>
+          </div>
+
+          <div class="person">
+            <div class="info"><div class="ic">👤</div><div><small>Consultant</small><b>Madhav Kapadia</b></div></div>
+            <div class="info"><div class="ic">📞</div><div><small>Phone</small><b><a href="tel:+918160189820">+91 81601 89820</a></b></div></div>
+          </div>
+
           <div class="info"><div class="ic">💬</div><div><small>WhatsApp</small><b><a href="https://wa.me/919510935509" target="_blank">Chat on WhatsApp</a></b></div></div>
           <div class="info"><div class="ic">📍</div><div><small>Location</small><b>Surat, Gujarat</b></div></div>
         </div>
 
-        <form onsubmit="sendWhatsApp(event)">
+        <form id="enquiryForm">
           <h3>Send an Enquiry</h3>
-          <input type="text" id="name" placeholder="Your Name" required>
-          <input type="tel" id="phone" placeholder="Your Phone Number" required>
-          <select id="interest">
+          <input type="text" id="custName" placeholder="Your Name" required>
+          <input type="tel" id="custPhone" placeholder="Your Phone Number" required>
+          <select id="custInterest">
             <option>Luxury Flat</option>
             <option>Bungalow / Villa</option>
             <option>Land Deal</option>
             <option>Club Membership / Investment Scheme</option>
           </select>
-          <textarea id="msg" rows="4" placeholder="Your budget or requirement"></textarea>
+          <textarea id="custMsg" rows="4" placeholder="Your budget or requirement"></textarea>
           <button type="submit" class="btn btn-gold">Send on WhatsApp</button>
         </form>
       </div>
@@ -222,12 +233,29 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-    document.querySelectorAll('.menu a').forEach(a => a.onclick = () => document.getElementById('menu').classList.remove('open'));
-    function sendWhatsApp(e) {
+
+    document.querySelectorAll('.menu a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        document.getElementById('menu').classList.remove('open');
+      });
+    });
+
+    document.getElementById('enquiryForm').addEventListener('submit', function (e) {
       e.preventDefault();
-      const text = `Hello Neel, I have an enquiry.%0AName: ${name.value}%0APhone: ${phone.value}%0AInterested in: ${interest.value}%0ARequirement: ${msg.value}`;
-      window.open(`https://wa.me/919510935509?text=${text}`, '_blank');
-    }
+      var custName = document.getElementById('custName').value.trim();
+      var custPhone = document.getElementById('custPhone').value.trim();
+      var custInterest = document.getElementById('custInterest').value;
+      var custMsg = document.getElementById('custMsg').value.trim() || '-';
+
+      var text =
+        'Hello Neel, I have an enquiry.\n' +
+        'Name: ' + custName + '\n' +
+        'Phone: ' + custPhone + '\n' +
+        'Interested in: ' + custInterest + '\n' +
+        'Requirement: ' + custMsg;
+
+      window.open('https://wa.me/919510935509?text=' + encodeURIComponent(text), '_blank');
+    });
   </script>
 </body>
 </html>
