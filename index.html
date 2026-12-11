@@ -118,6 +118,11 @@
     /* ---------- FEATURED CARD ---------- */
     .feat-card { display:grid; grid-template-columns:1.25fr 1fr; background:#fff; border-radius:22px; overflow:hidden; box-shadow:0 14px 40px rgba(0,0,0,.08); cursor:pointer; transition:transform .45s, box-shadow .45s; max-width:1050px; margin:auto; }
     .feat-card:hover { transform:translateY(-8px); box-shadow:0 26px 60px rgba(0,0,0,.14); }
+    .feat-card + .feat-card { margin-top:40px; }
+    .feat-card.flip { grid-template-columns:1fr 1.25fr; }
+    .feat-card.flip .feat-img { order:2; }
+    .pd-price.plain div:last-child b { color:#fff; text-decoration:none; font-size:42px; }
+    .pd-stats.three { grid-template-columns:repeat(3,1fr); }
     .feat-img { min-height:400px; position:relative; overflow:hidden; }
     .feat-img .bg { position:absolute; inset:0; background:center/cover no-repeat; transition:transform 1.2s ease; }
     .feat-card:hover .feat-img .bg { transform:scale(1.08); }
@@ -184,7 +189,9 @@
     .pd-gallery div:hover { transform:scale(1.03); }
 
     @media (max-width:900px) {
-      .feat-card { grid-template-columns:1fr; }
+      .feat-card, .feat-card.flip { grid-template-columns:1fr; }
+      .feat-card.flip .feat-img { order:0; }
+      .pd-stats.three { grid-template-columns:repeat(2,1fr); }
       .feat-img { min-height:260px; }
       .feat-body { padding:30px 26px; }
       .pd-grid { grid-template-columns:1fr; }
@@ -279,7 +286,7 @@
         <p class="line" data-at="0.15">Luxury flats, bungalows, land deals and club memberships, with expert guidance from the first enquiry to the final deal.</p>
         <div class="hero-btns line" data-at="0.3">
           <a href="#contact" class="btn btn-gold">Book a Free Consultation</a>
-          <a href="#featured" class="btn btn-light">View Featured Project</a>
+          <a href="#featured" class="btn btn-light">View Featured Projects</a>
         </div>
       </div>
       <div class="scroll-hint" id="scrollHint">Scroll<span></span></div>
@@ -353,7 +360,17 @@
           <span class="btn btn-gold">View Project →</span>
         </div>
       </div>
-      <p class="fine" style="text-align:center;margin-top:26px">*Benefits are offered by The Cube Club under its own terms. Prices and offers as communicated by the developer and may change. Images are artistic renderings.</p>
+      <div class="feat-card flip reveal" id="auraCard" tabindex="0" role="button" aria-label="Open Sangini Aura details">
+        <div class="feat-img" id="auraCardImg"><div class="bg" style="background-image:url('aura-exterior.jpg')"></div><span class="tag">Only 7 flats left</span><span class="tap">Tap to explore ↗</span></div>
+        <div class="feat-body">
+          <small>3 &amp; 4 BHK Flats · Pal, Surat</small>
+          <h3>Sangini Aura</h3>
+          <p>Spacious 3 and 4 BHK homes by Sangini Group with a 12,000 sq ft podium garden, extended balconies and a 70% open campus.</p>
+          <div class="feat-facts"><div><b>2,440</b><span>sq ft · 3 BHK</span></div><div><b>3,260</b><span>sq ft · 4 BHK</span></div><div><b>7</b><span>flats left</span></div></div>
+          <span class="btn btn-gold">View Project →</span>
+        </div>
+      </div>
+      <p class="fine" style="text-align:center;margin-top:26px">*Secret Forest benefits are offered by The Cube Club under its own terms. Areas, availability, prices and offers are as communicated by the developers and may change. Images are artistic renderings.</p>
     </div>
   </section>
 
@@ -400,6 +417,8 @@
             <option>Land Deal</option>
             <option>Club Membership / Investment Scheme</option>
             <option>Secret Forest Villa</option>
+            <option>Sangini Aura – 3 BHK</option>
+            <option>Sangini Aura – 4 BHK</option>
           </select>
           <textarea id="custMsg" rows="4" placeholder="Your budget or requirement"></textarea>
           <button type="submit" class="btn btn-gold">Send on WhatsApp</button>
@@ -476,6 +495,72 @@
       </div>
     </div>
   </div>
+  <!-- SANGINI AURA DETAIL VIEW -->
+  <div class="pd" id="pdAura" aria-hidden="true">
+    <div class="pd-stage-wrap" id="pdAuraWrap">
+      <div class="pd-stage">
+        <div class="pd-layer" style="background-image:url('aura-exterior.jpg')"></div>
+        <div class="pd-layer" style="background-image:url('aura-garden.jpg')"></div>
+        <div class="pd-layer" style="background-image:url('aura-balcony.jpg')"></div>
+        <div class="pd-layer" style="background-image:url('aura-living.jpg')"></div>
+        <div class="pd-layer" style="background-image:url('aura-entrance.jpg')"></div>
+        <div class="pd-shade"></div>
+        <div class="pd-cap"><small>Sangini Group · Pal, Surat</small><h2>Sangini Aura</h2><p>3 &amp; 4 BHK peaceful living in a pure residential part of Pal.</p></div>
+        <div class="pd-cap"><small>Breathe</small><h2>12,000 sq ft podium garden</h2><p>A 70% open campus with gazebos, sit-outs and tree-lined walkways.</p></div>
+        <div class="pd-cap"><small>Step Out</small><h2>Extended balconies</h2><p>Wide decks with open views. Buildings are 67 ft apart for sunlight and breeze in every home.</p></div>
+        <div class="pd-cap"><small>Live Large</small><h2>Open living &amp; dining</h2><p>Large, airy layouts with spacious bedrooms.</p></div>
+        <div class="pd-cap"><small>Own It</small><h2>Only 7 flats left</h2><p>6 × 4 BHK and 1 × 3 BHK still available.</p></div>
+        <div class="pd-progress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        <div class="pd-hint" id="pdAuraHint">Scroll to explore ↓</div>
+      </div>
+    </div>
+
+    <div class="pd-details">
+      <div class="container">
+        <div class="pd-grid">
+          <div>
+            <div class="eyebrow">Project Details</div>
+            <h2>Sangini Aura · 3 &amp; 4 BHK</h2>
+            <p class="lead">Sangini Aura is a premium residential project by Sangini Group in Pal, Surat. It has four towers set around a large podium garden, away from the busy commercial side of Pal.</p>
+            <div class="pd-stats">
+              <div><b>6</b><span>4 BHK left</span></div>
+              <div><b>1</b><span>3 BHK left</span></div>
+              <div><b>4</b><span>Towers</span></div>
+              <div><b>70%</b><span>Open campus</span></div>
+            </div>
+            <div class="eyebrow" style="margin-bottom:6px">Highlights</div>
+            <ul class="pd-benefits">
+              <li><span class="ic">🌳</span><div><b>12,000 sq ft podium garden</b><span>Landscaped greens, gazebos, sit-outs and walkways above the parking level.</span></div></li>
+              <li><span class="ic">☀️</span><div><b>Sunlight &amp; breeze</b><span>67 ft between buildings, so every home gets light and air.</span></div></li>
+              <li><span class="ic">🏋️</span><div><b>Fitness centre</b><span>A fully equipped gym for residents.</span></div></li>
+              <li><span class="ic">🛡️</span><div><b>Safety first</b><span>Security cabin, CCTV, video door phone and fire safety.</span></div></li>
+              <li><span class="ic">🚗</span><div><b>100% covered parking</b><span>Ample, hassle-free parking for every home.</span></div></li>
+              <li><span class="ic">🕊️</span><div><b>Peaceful location</b><span>In a pure residential area of Pal, away from noise and traffic.</span></div></li>
+            </ul>
+            <p class="fine">*Built-up areas and availability as communicated by the developer and may change. Please confirm details before booking. Images are artistic renderings from the developer's brochure.</p>
+          </div>
+          <aside class="pd-side">
+            <small>Built-up Area</small>
+            <div class="pd-price plain"><div><b>2,440</b><span>sq ft · 3 BHK</span></div><div><b>3,260</b><span>sq ft · 4 BHK</span></div></div>
+            <div class="save">Only 7 flats left: 6 × 4 BHK and 1 × 3 BHK. Call for the latest price.</div>
+            <small>Location</small>
+            <p class="loc">Pal, Surat, Gujarat<br>By Sangini Group</p>
+            <a href="#contact" class="btn btn-gold" id="pdAuraEnquire">Enquire Now</a>
+            <a href="https://wa.me/919510935509?text=Hi%20Neel%2C%20I%27m%20interested%20in%20Sangini%20Aura%20flats." target="_blank" class="btn btn-light">WhatsApp Neel</a>
+          </aside>
+        </div>
+        <div class="pd-gallery">
+          <div style="background-image:url('aura-exterior.jpg');grid-column:span 2"></div>
+          <div style="background-image:url('aura-garden.jpg')"></div>
+          <div style="background-image:url('aura-balcony.jpg')"></div>
+          <div style="background-image:url('aura-entrance.jpg')"></div>
+          <div style="background-image:url('aura-living.jpg')"></div>
+          <div style="background-image:url('aura-bedroom.jpg')"></div>
+          <div style="background-image:url('aura-gym.jpg')"></div>
+        </div>
+      </div>
+    </div>
+  </div>
   <button class="pd-close" id="pdClose" aria-label="Close">✕</button>
 
   <a class="wa" href="https://wa.me/919510935509" target="_blank" title="Chat on WhatsApp">💬</a>
@@ -537,62 +622,72 @@
     document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 
 
-    // ---------- Secret Forest detail view ----------
-    var pdEl = document.getElementById('pd'), pdWrap = document.getElementById('pdWrap');
-    var layers = pdEl.querySelectorAll('.pd-layer'), caps = pdEl.querySelectorAll('.pd-cap');
-    var dots = pdEl.querySelectorAll('.pd-progress i'), pdHint = document.getElementById('pdHint');
-    var cardImg = document.getElementById('sfCardImg');
+    // ---------- Project detail views (Secret Forest, Sangini Aura) ----------
+    var openPd = null;
 
-    function pdScroll() {
-      var vh = window.innerHeight;
-      var p = Math.max(0, Math.min(0.9999, pdEl.scrollTop / (pdWrap.offsetHeight - vh)));
-      var n = layers.length, seg = p * n, idx = Math.floor(seg), t = seg - idx;
-      layers.forEach(function (L, i) {
-        var local = Math.max(0, Math.min(1, seg - i));        // 0→1 while this layer is on screen
-        var op = i < idx ? 0 : (i === idx ? 1 : 0);
-        if (i === idx + 1 && t > 0.75) op = (t - 0.75) / 0.25; // crossfade into next layer
-        if (i === idx && t > 0.75 && idx < n - 1) op = 1;
-        L.style.opacity = op;
-        L.style.transform = 'scale(' + (1.25 - 0.25 * local) + ')';
+    function setupProject(cfg) {
+      var pdEl = document.getElementById(cfg.pd), pdWrap = document.getElementById(cfg.wrap);
+      var layers = pdEl.querySelectorAll('.pd-layer'), caps = pdEl.querySelectorAll('.pd-cap');
+      var dots = pdEl.querySelectorAll('.pd-progress i'), pdHint = document.getElementById(cfg.hint);
+      var card = document.getElementById(cfg.card), cardImg = document.getElementById(cfg.cardImg);
+
+      function pdScroll() {
+        var vh = window.innerHeight;
+        var p = Math.max(0, Math.min(0.9999, pdEl.scrollTop / (pdWrap.offsetHeight - vh)));
+        var n = layers.length, seg = p * n, idx = Math.floor(seg), t = seg - idx;
+        layers.forEach(function (L, i) {
+          var local = Math.max(0, Math.min(1, seg - i));        // 0→1 while this layer is on screen
+          var op = i < idx ? 0 : (i === idx ? 1 : 0);
+          if (i === idx + 1 && t > 0.75) op = (t - 0.75) / 0.25; // crossfade into next layer
+          if (i === idx && t > 0.75 && idx < n - 1) op = 1;
+          L.style.opacity = op;
+          L.style.transform = 'scale(' + (1.25 - 0.25 * local) + ')';
+        });
+        caps.forEach(function (c, i) { c.classList.toggle('show', i === idx && t < 0.8); });
+        dots.forEach(function (d, i) { d.classList.toggle('on', i <= idx); });
+        pdHint.style.opacity = p > 0.02 ? 0 : 0.85;
+      }
+      pdEl.addEventListener('scroll', pdScroll, { passive: true });
+
+      function open() {
+        var r = cardImg.getBoundingClientRect();
+        var z = document.createElement('div');
+        z.className = 'zoomer';
+        z.style.backgroundImage = "url('" + cfg.img + "')";
+        z.style.top = r.top + 'px'; z.style.left = r.left + 'px';
+        z.style.width = r.width + 'px'; z.style.height = r.height + 'px';
+        document.body.appendChild(z);
+        z.getBoundingClientRect();
+        z.style.top = '0px'; z.style.left = '0px';
+        z.style.width = '100vw'; z.style.height = '100vh'; z.style.borderRadius = '0px';
+        document.body.classList.add('lock');
+        setTimeout(function () {
+          pdEl.scrollTop = 0; pdScroll();
+          pdEl.classList.add('open'); pdEl.setAttribute('aria-hidden', 'false');
+          openPd = pdEl;
+          setTimeout(function () { z.remove(); }, 400);
+        }, 820);
+      }
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); });
+      document.getElementById(cfg.enquire).addEventListener('click', function (e) {
+        e.preventDefault(); closeProject();
+        document.getElementById('custInterest').value = cfg.interest;
+        setTimeout(function () { document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }, 100);
       });
-      caps.forEach(function (c, i) { c.classList.toggle('show', i === idx && t < 0.8); });
-      dots.forEach(function (d, i) { d.classList.toggle('on', i <= idx); });
-      pdHint.style.opacity = p > 0.02 ? 0 : 0.85;
     }
-    pdEl.addEventListener('scroll', pdScroll, { passive: true });
 
-    function openProject() {
-      var r = cardImg.getBoundingClientRect();
-      var z = document.createElement('div');
-      z.className = 'zoomer';
-      z.style.backgroundImage = "url('front.jpg')";
-      z.style.top = r.top + 'px'; z.style.left = r.left + 'px';
-      z.style.width = r.width + 'px'; z.style.height = r.height + 'px';
-      document.body.appendChild(z);
-      z.getBoundingClientRect();
-      z.style.top = '0px'; z.style.left = '0px';
-      z.style.width = '100vw'; z.style.height = '100vh'; z.style.borderRadius = '0px';
-      document.body.classList.add('lock');
-      setTimeout(function () {
-        pdEl.scrollTop = 0; pdScroll();
-        pdEl.classList.add('open'); pdEl.setAttribute('aria-hidden', 'false');
-        setTimeout(function () { z.remove(); }, 400);
-      }, 820);
-    }
     function closeProject() {
-      pdEl.classList.remove('open'); pdEl.setAttribute('aria-hidden', 'true');
+      if (openPd) { openPd.classList.remove('open'); openPd.setAttribute('aria-hidden', 'true'); openPd = null; }
       document.body.classList.remove('lock');
     }
-    var sfCard = document.getElementById('sfCard');
-    sfCard.addEventListener('click', openProject);
-    sfCard.addEventListener('keydown', function (e) { if (e.key === 'Enter') openProject(); });
     document.getElementById('pdClose').addEventListener('click', closeProject);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeProject(); });
-    document.getElementById('pdEnquire').addEventListener('click', function (e) {
-      e.preventDefault(); closeProject();
-      document.getElementById('custInterest').value = 'Secret Forest Villa';
-      setTimeout(function () { document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }, 100);
-    });
+
+    setupProject({ card: 'sfCard', cardImg: 'sfCardImg', pd: 'pd', wrap: 'pdWrap', hint: 'pdHint',
+                   img: 'front.jpg', enquire: 'pdEnquire', interest: 'Secret Forest Villa' });
+    setupProject({ card: 'auraCard', cardImg: 'auraCardImg', pd: 'pdAura', wrap: 'pdAuraWrap', hint: 'pdAuraHint',
+                   img: 'aura-exterior.jpg', enquire: 'pdAuraEnquire', interest: 'Sangini Aura – 4 BHK' });
 
     // Enquire buttons pre-select the interest
     document.querySelectorAll('[data-interest]').forEach(function (a) {
