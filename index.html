@@ -119,6 +119,20 @@
     .feat-card { display:grid; grid-template-columns:1.25fr 1fr; background:#fff; border-radius:22px; overflow:hidden; box-shadow:0 14px 40px rgba(0,0,0,.08); cursor:pointer; transition:transform .45s, box-shadow .45s; max-width:1050px; margin:auto; }
     .feat-card:hover { transform:translateY(-8px); box-shadow:0 26px 60px rgba(0,0,0,.14); }
     .feat-card + .feat-card { margin-top:40px; }
+    .cat-switch { display:flex; justify-content:center; gap:12px; margin:-10px 0 50px; flex-wrap:wrap; }
+    .cat-switch a { padding:12px 26px; border-radius:40px; border:1px solid #d9cfb6; font-size:14px; letter-spacing:.5px; color:#1a1a1a; text-decoration:none; transition:.3s; background:#fff; }
+    .cat-switch a:hover, .cat-switch a.on { background:#b8913a; border-color:#b8913a; color:#fff; }
+    .cat-head { max-width:1050px; margin:0 auto 26px; display:flex; align-items:baseline; justify-content:space-between; gap:16px; border-bottom:1px solid #e6dfcf; padding-bottom:14px; scroll-margin-top:110px; }
+    .cat-head h3 { font-family:'Cormorant Garamond', Georgia, serif; font-size:34px; font-weight:600; margin:0; }
+    .cat-head span { font-size:13px; letter-spacing:2px; text-transform:uppercase; color:#b8913a; }
+    .cat-block { scroll-margin-top:110px; }
+    .cat-block + .cat-block { margin-top:80px; }
+    .soon-card { max-width:1050px; margin:auto; background:#111; color:#fff; border-radius:22px; padding:54px 48px; display:grid; grid-template-columns:1.4fr 1fr; gap:30px; align-items:center; }
+    .soon-card small { color:#d8b25a; letter-spacing:2px; text-transform:uppercase; font-size:12px; }
+    .soon-card h4 { font-family:'Cormorant Garamond', Georgia, serif; font-size:34px; font-weight:600; margin:10px 0 12px; }
+    .soon-card p { color:#bdbdbd; line-height:1.7; margin:0; }
+    .soon-card .btns { display:flex; flex-direction:column; gap:12px; }
+    @media (max-width:800px) { .soon-card { grid-template-columns:1fr; padding:38px 26px; } .cat-head h3 { font-size:28px; } }
     .feat-card.flip { grid-template-columns:1fr 1.25fr; }
     .feat-card.flip .feat-img { order:2; }
     .pd-price.plain div:last-child b { color:#fff; text-decoration:none; font-size:42px; }
@@ -350,6 +364,14 @@
         <h2 class="reveal d1">Featured Projects</h2>
         <div class="line reveal d2"></div>
       </div>
+      <div class="cat-switch reveal">
+        <a href="#residential" class="on">Residential</a>
+        <a href="#commercial">Commercial</a>
+      </div>
+
+      <!-- RESIDENTIAL -->
+      <div class="cat-block" id="residential">
+      <div class="cat-head reveal"><h3>Residential Properties</h3><span>Villas · 3 &amp; 4 BHK</span></div>
       <div class="feat-card reveal" id="sfCard" tabindex="0" role="button" aria-label="Open Secret Forest details">
         <div class="feat-img" id="sfCardImg"><div class="bg" style="background-image:url('front.jpg')"></div><span class="tag">Pre-launch</span><span class="tap">Tap to explore ↗</span></div>
         <div class="feat-body">
@@ -378,6 +400,23 @@
           <p>3 and 4 BHK joyous living by Sangini Group, set around a large landscaped central garden with a water body.</p>
           <div class="feat-facts"><div><b>2,069</b><span>sq ft · 3 BHK</span></div><div><b>3,233</b><span>sq ft · 4 BHK</span></div></div>
           <span class="btn btn-gold">View Project →</span>
+        </div>
+      </div>
+      </div>
+
+      <!-- COMMERCIAL -->
+      <div class="cat-block" id="commercial">
+        <div class="cat-head reveal"><h3>Commercial Properties</h3><span>Shops · Showrooms · Offices</span></div>
+        <div class="soon-card reveal">
+          <div>
+            <small>Coming soon</small>
+            <h4>Shops, showrooms &amp; offices in Surat</h4>
+            <p>We're adding commercial projects shortly. Looking for a showroom or office space right now? Call or WhatsApp us and we'll share the options available.</p>
+          </div>
+          <div class="btns">
+            <a href="https://wa.me/919510935509?text=Hi%20Neel%2C%20I%27m%20looking%20for%20a%20commercial%20property." target="_blank" class="btn btn-gold">WhatsApp Neel</a>
+            <a href="https://wa.me/918160189820?text=Hi%20Madhav%2C%20I%27m%20looking%20for%20a%20commercial%20property." target="_blank" class="btn btn-light">WhatsApp Madhav</a>
+          </div>
         </div>
       </div>
       <p class="fine" style="text-align:center;margin-top:26px">*Secret Forest benefits are offered by The Cube Club under its own terms. Areas, availability, prices and offers are as communicated by the developers and may change. Images are artistic renderings.</p>
@@ -581,14 +620,12 @@
         <div class="pd-layer" style="background-image:url('epitome-dining.jpg')"></div>
         <div class="pd-layer" style="background-image:url('epitome-kitchen.jpg')"></div>
         <div class="pd-layer" style="background-image:url('epitome-master.jpg')"></div>
-        <div class="pd-layer" style="background-image:url('epitome-masterplan.jpg')"></div>
         <div class="pd-shade"></div>
         <div class="pd-cap"><small>Sangini Group · Surat</small><h2>Sangini Epitome</h2><p>3 &amp; 4 BHK joyous living. Experience it before you make it yours.</p></div>
         <div class="pd-cap"><small>Gather</small><h2>Living &amp; dining</h2><p>Open, light-filled spaces made for family time.</p></div>
         <div class="pd-cap"><small>Cook</small><h2>Modular kitchen</h2><p>A smart, spacious kitchen with a separate store room.</p></div>
         <div class="pd-cap"><small>Rest</small><h2>Spacious bedrooms</h2><p>Master bedrooms with attached toilets and plenty of storage.</p></div>
-        <div class="pd-cap"><small>The Campus</small><h2>A garden at the centre</h2><p>Towers set around a large landscaped garden with a water body.</p></div>
-        <div class="pd-progress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        <div class="pd-progress"><i class="on"></i><i></i><i></i><i></i></div>
         <div class="pd-hint" id="pdEpiHint">Scroll to explore ↓</div>
       </div>
     </div>
@@ -627,13 +664,12 @@
           </aside>
         </div>
         <div class="pd-gallery">
-          <div style="background-image:url('epitome-masterplan.jpg');grid-column:span 2"></div>
-          <div style="background-image:url('epitome-living.jpg')"></div>
+          <div style="background-image:url('epitome-living.jpg');grid-column:span 2"></div>
           <div style="background-image:url('epitome-dining.jpg')"></div>
           <div style="background-image:url('epitome-kitchen.jpg')"></div>
           <div style="background-image:url('epitome-bedroom.jpg')"></div>
           <div style="background-image:url('epitome-master.jpg')"></div>
-          <div style="background-image:url('epitome-master2.jpg')"></div>
+          <div style="background-image:url('epitome-master2.jpg');grid-column:span 2"></div>
         </div>
       </div>
     </div>
@@ -699,7 +735,21 @@
     document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 
 
-    // ---------- Project detail views (Secret Forest, Sangini Aura) ----------
+    // ---------- Residential / Commercial switch ----------
+    var catLinks = document.querySelectorAll('.cat-switch a');
+    function catActive() {
+      var com = document.getElementById('commercial').getBoundingClientRect().top < window.innerHeight * 0.55;
+      catLinks[0].classList.toggle('on', !com); catLinks[1].classList.toggle('on', com);
+    }
+    window.addEventListener('scroll', catActive, { passive: true });
+    catLinks.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // ---------- Project detail views (Secret Forest, Sangini Aura, Sangini Epitome) ----------
     var openPd = null;
 
     function setupProject(cfg) {
