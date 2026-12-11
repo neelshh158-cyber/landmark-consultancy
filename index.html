@@ -367,22 +367,13 @@
       <div class="cat-switch reveal">
         <a href="#residential" class="on">Residential</a>
         <a href="#commercial">Commercial</a>
+        <a href="#investment">Investment Schemes</a>
       </div>
 
       <!-- RESIDENTIAL -->
       <div class="cat-block" id="residential">
-      <div class="cat-head reveal"><h3>Residential Properties</h3><span>Villas · 3 &amp; 4 BHK</span></div>
-      <div class="feat-card reveal" id="sfCard" tabindex="0" role="button" aria-label="Open Secret Forest details">
-        <div class="feat-img" id="sfCardImg"><div class="bg" style="background-image:url('front.jpg')"></div><span class="tag">Pre-launch</span><span class="tap">Tap to explore ↗</span></div>
-        <div class="feat-body">
-          <small>Studio Villas · Narthan, Surat</small>
-          <h3>Secret Forest</h3>
-          <p>700 sq ft studio villas by The Cube Club, set in a private forest with lantern-lit pathways and a resort-style pool.</p>
-          <div class="feat-facts"><div><b>₹40 L</b><span>Pre-launch</span></div><div><b>700</b><span>sq ft</span></div><div><b>72</b><span>villas left</span></div></div>
-          <span class="btn btn-gold">View Project →</span>
-        </div>
-      </div>
-      <div class="feat-card flip reveal" id="auraCard" tabindex="0" role="button" aria-label="Open Sangini Aura details">
+      <div class="cat-head reveal"><h3>Residential Properties</h3><span>3 &amp; 4 BHK Flats</span></div>
+      <div class="feat-card reveal" id="auraCard" tabindex="0" role="button" aria-label="Open Sangini Aura details">
         <div class="feat-img" id="auraCardImg"><div class="bg" style="background-image:url('aura-exterior.jpg')"></div><span class="tag">Only 7 flats left</span><span class="tap">Tap to explore ↗</span></div>
         <div class="feat-body">
           <small>3 &amp; 4 BHK Flats · Pal, Surat</small>
@@ -392,7 +383,7 @@
           <span class="btn btn-gold">View Project →</span>
         </div>
       </div>
-      <div class="feat-card reveal" id="epiCard" tabindex="0" role="button" aria-label="Open Sangini Epitome details">
+      <div class="feat-card flip reveal" id="epiCard" tabindex="0" role="button" aria-label="Open Sangini Epitome details">
         <div class="feat-img" id="epiCardImg"><div class="bg" style="background-image:url('epitome-living.jpg')"></div><span class="tag">Sample flat ready</span><span class="tap">Tap to explore ↗</span></div>
         <div class="feat-body">
           <small>3 &amp; 4 BHK Flats · Surat</small>
@@ -418,6 +409,21 @@
             <a href="https://wa.me/918160189820?text=Hi%20Madhav%2C%20I%27m%20looking%20for%20a%20commercial%20property." target="_blank" class="btn btn-light">WhatsApp Madhav</a>
           </div>
         </div>
+      </div>
+
+      <!-- INVESTMENT SCHEMES -->
+      <div class="cat-block" id="investment">
+        <div class="cat-head reveal"><h3>Investment Schemes</h3><span>The Cube Club</span></div>
+      <div class="feat-card reveal" id="sfCard" tabindex="0" role="button" aria-label="Open Secret Forest details">
+        <div class="feat-img" id="sfCardImg"><div class="bg" style="background-image:url('front.jpg')"></div><span class="tag">Pre-launch</span><span class="tap">Tap to explore ↗</span></div>
+        <div class="feat-body">
+          <small>Studio Villas · Narthan, Surat</small>
+          <h3>Secret Forest</h3>
+          <p>700 sq ft studio villas by The Cube Club, set in a private forest with lantern-lit pathways and a resort-style pool.</p>
+          <div class="feat-facts"><div><b>₹40 L</b><span>Pre-launch</span></div><div><b>700</b><span>sq ft</span></div><div><b>72</b><span>villas left</span></div></div>
+          <span class="btn btn-gold">View Project →</span>
+        </div>
+      </div>
       </div>
       <p class="fine" style="text-align:center;margin-top:26px">*Secret Forest benefits are offered by The Cube Club under its own terms. Areas, availability, prices and offers are as communicated by the developers and may change. Images are artistic renderings.</p>
     </div>
@@ -738,8 +744,9 @@
     // ---------- Residential / Commercial switch ----------
     var catLinks = document.querySelectorAll('.cat-switch a');
     function catActive() {
-      var com = document.getElementById('commercial').getBoundingClientRect().top < window.innerHeight * 0.55;
-      catLinks[0].classList.toggle('on', !com); catLinks[1].classList.toggle('on', com);
+      var ids = ['residential', 'commercial', 'investment'], cur = 0;
+      ids.forEach(function (id, i) { if (document.getElementById(id).getBoundingClientRect().top < window.innerHeight * 0.55) cur = i; });
+      catLinks.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
     }
     window.addEventListener('scroll', catActive, { passive: true });
     catLinks.forEach(function (a) {
