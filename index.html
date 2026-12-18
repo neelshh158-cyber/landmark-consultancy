@@ -486,23 +486,10 @@
           <input type="text" id="custName" placeholder="Your Name" required>
           <input type="tel" id="custPhone" placeholder="Your Phone Number" required>
           <select id="custInterest">
-            <option>Luxury Flat</option>
-            <option>Bungalow / Villa</option>
-            <option>Land Deal</option>
-            <option>Club Membership / Investment Scheme</option>
-            <option>Secret Forest Villa</option>
-            <option>Sangini Aura – 3 BHK</option>
-            <option>Sangini Aura – 4 BHK</option>
-            <option>Sangini Epitome – 3 BHK</option>
-            <option>Sangini Epitome – 4 BHK</option>
-            <option>Sangini Urbania – 3 BHK</option>
-            <option>Sangini Urbania – 4 BHK</option>
-            <option>Sangini Urbania – Penthouse</option>
-            <option>Sangini Prominence – Showroom</option>
-            <option>Sangini Prominence – Office</option>
-            <option>Shreepad Central Vista – Showroom</option>
-            <option>Shreepad Central Vista – Shop</option>
-            <option>Shreepad Central Vista – Office</option>
+            <option>Residential</option>
+            <option>Commercial</option>
+            <option>Industrial</option>
+            <option>Investment Scheme</option>
           </select>
           <textarea id="custMsg" rows="4" placeholder="Your budget or requirement"></textarea>
           <button type="submit" class="btn btn-gold">Send on WhatsApp</button>
@@ -1032,17 +1019,17 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeProject(); });
 
     setupProject({ card: 'sfCard', cardImg: 'sfCardImg', pd: 'pd', wrap: 'pdWrap', hint: 'pdHint',
-                   img: 'front.jpg', enquire: 'pdEnquire', interest: 'Secret Forest Villa' });
+                   img: 'front.jpg', enquire: 'pdEnquire', interest: 'Residential' });
     setupProject({ card: 'auraCard', cardImg: 'auraCardImg', pd: 'pdAura', wrap: 'pdAuraWrap', hint: 'pdAuraHint',
-                   img: 'aura-exterior.jpg', enquire: 'pdAuraEnquire', interest: 'Sangini Aura – 4 BHK' });
+                   img: 'aura-exterior.jpg', enquire: 'pdAuraEnquire', interest: 'Residential' });
     setupProject({ card: 'epiCard', cardImg: 'epiCardImg', pd: 'pdEpi', wrap: 'pdEpiWrap', hint: 'pdEpiHint',
-                   img: 'epitome-living.jpg', enquire: 'pdEpiEnquire', interest: 'Sangini Epitome – 3 BHK' });
+                   img: 'epitome-living.jpg', enquire: 'pdEpiEnquire', interest: 'Residential' });
     setupProject({ card: 'urbCard', cardImg: 'urbCardImg', pd: 'pdUrb', wrap: 'pdUrbWrap', hint: 'pdUrbHint',
-                   img: 'urbania-launch.jpg', enquire: 'pdUrbEnquire', interest: 'Sangini Urbania – 4 BHK' });
+                   img: 'urbania-launch.jpg', enquire: 'pdUrbEnquire', interest: 'Residential' });
     setupProject({ card: 'promCard', cardImg: 'promCardImg', pd: 'pdProm', wrap: 'pdPromWrap', hint: 'pdPromHint',
-                   img: 'prominence-1.jpg', enquire: 'pdPromEnquire', interest: 'Sangini Prominence – Office' });
+                   img: 'prominence-1.jpg', enquire: 'pdPromEnquire', interest: 'Commercial' });
     setupProject({ card: 'cvCard', cardImg: 'cvCardImg', pd: 'pdCv', wrap: 'pdCvWrap', hint: 'pdCvHint',
-                   img: 'cv-1.jpg', enquire: 'pdCvEnquire', interest: 'Shreepad Central Vista – Office' });
+                   img: 'cv-1.jpg', enquire: 'pdCvEnquire', interest: 'Commercial' });
 
     // Enquire buttons pre-select the interest
     document.querySelectorAll('[data-interest]').forEach(function (a) {
